@@ -5,41 +5,68 @@
 }
 
 window#waybar {
-    background: rgba(0, 11, 30, 0.8); /* Ton fond sombre avec transparence */
-    border: 2px solid rgba(0, 163, 255, 0.5); /* Bordure bleue fine */
-    border-radius: 12px;
-    color: #F8FAFC;
+    background: rgba(1, 16, 39, 0.9);  
+    /* background: none; */
+    border-radius: 4px;
+    padding: 5px 10px;
+    color: #BCCDEB;
+}
+
+tooltip {
+  background: rgba(1, 16, 39, 0.8);
+  border: 1px solid rgba(188, 205, 235, 0.2);
+  border-radius: 4px;
+}
+
+tooltip label{
+  color: #F8FAFC;
+  padding: 8px;
+}
+
+#workspaces {
+  border-radius: 4px;
+  background: #0C254C;
+  margin-right: 16px;
 }
 
 #workspaces button {
-    padding: 0 10px;
-    color: #475569;
+    padding-right: 16px;
+    padding-left: 16px;
+    color: #BCCDEB;
 }
 
 #workspaces button.active {
     color: #00A3FF;
-    border-bottom: 2px solid #00A3FF;
+    border: 1px solid #00A3FF;
 }
 
-#clock, #battery, #cpu, #memory {
-    padding: 0 15px;
-    color: #F8FAFC;
+
+#hardware {
+  border-radius: 4px;
+  background: #0C254C;
+  padding: 0 8px;
 }
 
-#battery.charging {
-    color: #00FFDC; /* Ton vert/cyan pour la charge */
+#hardware * {
+  padding: 0 8px;
+
 }
 
-#cpu {
-    color: #00FFDC; /* Ton Cyan */
-}
-
-#memory {
-    color: #FF00A3; /* Ton Magenta (Key words) */
+#clock {
+  background: #0C254C;
+  border-radius: 4px;
+  padding: 0 8px;
+  color: #BCCDEB;
 }
 
 #battery {
     color: #00A3FF; /* Ton Bleu site */
+    border-radius: 4px;
+    padding: 0 8px;
+}
+
+#battery.charging {
+    color: #00FFDC; /* Ton vert/cyan pour la charge */
 }
 
 #battery.warning {
@@ -48,4 +75,26 @@ window#waybar {
 
 #battery.critical {
     color: #FF5C00; /* Orange erreur */
+}
+
+#bluetooth {
+    color: #F8FAFC;
+}
+
+#pulseaudio {
+    color: #BCCDEB;
+}
+
+#bluetooth.disabled, 
+#bluetooth.off {
+  color: #475569;
+}
+
+
+#bluetooth.connected {
+    background-color: #00A3FF;
+    color: #000B1E;
+    border-radius: 12px;
+    padding: 0 12px;
+    margin:4px 8px;
 }
