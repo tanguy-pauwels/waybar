@@ -1,12 +1,9 @@
 {
     "layer": "top",
     "position": "top",
-    "margin-top": 5,
-    "margin-left": 50,
-    "margin-right": 50,
     "spacing": 4,
     "modules-left": ["hyprland/workspaces"],
-    "modules-center": ["hyprland/window"],
+    "modules-center": ["group/dynamic-island"],
     "modules-right": ["group/hardware", "battery","clock"],
 
 
@@ -17,6 +14,18 @@
           "bluetooth",
           "network"
         ]
+      },
+
+    "group/dynamic-island": {
+        "orientation": "horizontal",
+        "modules": [
+          "custom/led",
+          "hyprland/window"
+        ]
+      },
+
+    "custom/led": {
+        "format": ""
       },
 
     "hyprland/workspaces": {
@@ -43,7 +52,7 @@
         "on-click": "blueman-manager"
     },
     "clock": {
-        "format": "{:%H:%M}",
+        "format": "<span color='#00A3FF'>{0:%d}</span> {0:%b} {0:%H:%M}",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
     },
     "network": {
@@ -54,33 +63,19 @@
      {ipaddr}/{cidr}\nGateway: {gwaddr}",
         "on-click": "nm-connection-editor",
       },
-    // 2. On configure le module
+
     "hyprland/window": {
         "format": "{}",
+        "tooltip": false,
         "rewrite": {
-            "": "//Tanguy Pauwels",
-            "~": "//Tanguy Pauwels ~",
-            // Si la fenêtre est vide (sur un workspace vide)
-            "tanguy@tanguy:~": "//Tanguy Pauwels ~", 
-            
-            // On capture tout le titre pour ne garder que la classe de l'app si tu veux épurer
-            //"(.*) — Mozilla Firefox": "Firefox",
-            //"nvim (.*)": "Neovim",
-            // "kitty": "Terminal"
+            "": "<span color='#00A3FF'>//</span>Tanguy Pauwels",
+            "~": "<span color='#00A3FF'>//</span>Tanguy Pauwels ~",
+            "tanguy@tanguy:~": "<span color='#00A3FF'>//</span>Tanguy Pauwels ~", 
         },
         
         "separate-outputs": true
     },
-    "cpu": {
-        "format": " {usage}%",
-        "tooltip": false
-    },
-    "memory": {
-        "format": "󰍛 {}%",
-        "tooltip": true,
-	"tooltip-format": "{used:0.1f}G / {total:0.1f}G"
 
-    },
     "battery": {
         "states": {
             "warning": 30,
