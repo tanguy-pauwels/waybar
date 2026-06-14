@@ -1,0 +1,8 @@
+{
+  "custom/widget": {
+    "format": "{}",
+    "exec": "~/.config/waybar/widget/widget.sh",
+    "interval": 2,
+    "tooltip": false
+  }
+}

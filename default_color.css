@@ -1,0 +1,14 @@
+/* ~/.config/waybar/colors.css */
+@define-color bg_main       #000B1E;
+@define-color bg_bar        rgba(12, 37, 76, 0.1);
+@define-color bg_tooltip    rgba(1, 16, 39, 0.8);
+@define-color text_main     #BCCDEB;
+@define-color text_light    #F8FAFC;
+@define-color border_alpha  rgba(188, 205, 235, 0.2);
+
+/* Accents & États */
+@define-color accent        #00A3FF;
+@define-color success       #00FFDC;
+@define-color warning       #FFDC00;
+@define-color critical      #FF5C00;
+@define-color disabled      #475569;

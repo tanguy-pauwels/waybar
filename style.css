@@ -1,133 +1,137 @@
+/* Injection du symlink de couleurs */
+@import "default_color.css";
+@import "theme/color.css";
 * {
     border: none;
     font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", "Font Awesome 6 Free", sans-serif;
-    font-size: 14px;
+    font-size: 12px;
 }
 
 window#waybar {
-    background: rgba(12, 37, 76, 0.1);
-    border-radius: 4px; 
+    background: @bg_bar;
     padding: 4px 10px; 
-    color: #BCCDEB;
+    color: @text_main;
 }
 
 tooltip {
-  background: rgba(1, 16, 39, 0.8);
-  border: 1px solid rgba(188, 205, 235, 0.2);
-  border-radius: 4px;
+    background: @bg_tooltip;
+    border: 1px solid @border_alpha;
+    border-radius: 4px;
 }
 
-tooltip label{
-  color: #F8FAFC;
-  padding: 8px;
+tooltip label {
+    color: @text_light;
+    padding: 8px;
 }
 
 #window {
-    background: #000B1E;
+    background: @bg_main;
     padding: 0 15px;
     border-radius: 12px;
     margin: 4px 0;
 }
 
+#window b {
+    color: red; 
+    font-weight: normal; /* Annule l'effet gras natif de la balise <b> */
+}
+
 #workspaces {
-  border: 1px solid rgba(188, 205, 235, 0.2);
-  border-radius: 4px;
-  background: #000B1E;
-  margin-top: 4px;
-  margin-left: 10px;
-  margin-bottom: 4px;
+    border: 1px solid @border_alpha;
+    border-radius: 4px;
+    background: @bg_main;
+    margin-top: 2px;
+    margin-left: 10px;
+    margin-bottom: 4px;
 }
 
 #workspaces button {
     padding-right: 16px;
     padding-left: 16px;
-    color: #BCCDEB;
+    color: @text_main;
 }
 
 #workspaces button.active {
-    color: #00A3FF;
-    border: 1px solid #00A3FF;
+    color: @active_border;
+    border: 1px solid @active_border;
+    background-color: @active_bg;
 }
-
 
 #dynamic-island {
-  border: 1px solid rgba(188, 205, 235, 0.2);
-  border-radius: 4px;
-  background: #000B1E;
-  margin-top: 4px;
-  margin-bottom: 4px;
-  padding: 0 16px;
-
-}
-
-#custom-led {
-  padding: 4px;
-  font-size: 10px;
-  color: rgba(188, 205, 235, 0.9);
-}
-
-
-#hardware {
-  border: 1px solid rgba(188, 205, 235, 0.2);
-  border-radius: 4px;
-  background: #000B1E;
-  margin-top: 4px;
-  margin-bottom: 4px;
-  padding: 0 8px;
-}
-
-#hardware * {
-  padding: 0 8px;
-
-}
-
-#clock {
-  border: 1px solid rgba(188, 205, 235, 0.2);
-  background: #000B1E;
-  border-radius: 4px;
-  padding: 0 16px;
-  color: #BCCDEB;
-  margin-top: 4px;
-  margin-bottom: 4px;
-  margin-right: 10px;
-}
-
-#battery {
-    color: #BCCDEB;
+    border: 1px solid @border_alpha;
     border-radius: 4px;
+    background: @bg_main;
+    margin-top: 2px;
+    margin-bottom: 4px;
     padding: 0 8px;
 }
 
+#custom-led {
+    padding: 4px;
+    font-size: 10px;
+    color: @text_main; /* Légèrement modifié pour matcher, ou applique une opacité */
+}
+
+#hardware {
+    border: 1px solid @border_alpha;
+    border-radius: 4px;
+    background: @bg_main;
+    margin-top: 2px;
+    margin-bottom: 4px;
+    padding: 0 8px;
+}
+
+#hardware * {
+    padding: 0 8px;
+}
+
+#clock {
+    border: 1px solid @border_alpha;
+    background: @bg_main;
+    border-radius: 4px;
+    padding: 0 16px;
+    color: @text_main;
+    margin-top: 2px;
+    margin-bottom: 4px;
+    margin-right: 10px;
+}
+
+#battery {
+    color: @text_battery;
+    border-radius: 4px;
+    padding: 0 8px;
+    margin-top: 2px;
+    margin-bottom: 4px;
+}
+
 #battery.charging {
-    color: #00FFDC; /* Ton vert/cyan pour la charge */
+    color: @success;
 }
 
 #battery.warning {
-    color: #FFDC00; /* Jaune warning */
+    color: @warning;
+    border: solid 1px @warning; /* Optionnel : tu peux mixer avec de l'alpha ou laisser brut */
 }
 
 #battery.critical {
-    color: #FF5C00; /* Orange erreur */
+    color: @critical;
+    border: solid 1px @critical;
 }
 
-#bluetooth {
-    color: #BCCDEB;
-}
-
-#pulseaudio {
-    color: #BCCDEB;
+#bluetooth, #pulseaudio {
+    color: @text_main;
 }
 
 #bluetooth.disabled, 
 #bluetooth.off {
-  color: #475569;
+    color: @disabled;
 }
-
 
 #bluetooth.connected {
-    background-color: #00A3FF;
-    color: #000B1E;
+    background-color: @accent;
+    color: @bg_main;
     border-radius: 12px;
     padding: 0 12px;
-    margin:4px 8px;
+    margin: 1px 8px;
 }
+
